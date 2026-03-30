@@ -1,0 +1,17 @@
+{% extends 'main.html' %}
+{% block title %} Dashboard Page {% endblock %}
+
+
+{% block content %} Dashboard
+
+
+<h1>Welcome to Dashboard</h1>
+
+<p>You are logged in!</p>
+
+<a href="{{ url_for('logout') }}">
+    <button>Logout</button>
+</a>
+
+
+{% endblock %}

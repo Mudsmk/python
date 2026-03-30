@@ -1,0 +1,59 @@
+{% extends 'main.html' %}
+
+{% block title %}
+Signup Page
+{% endblock %}
+
+{% block content %}
+
+<h1>User Signup</h1>
+<p>Create an account below:</p>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+        {% if category == 'success' %}
+        <div style="color: green;">
+    {% elif category == 'danger' %}
+        <div style="color: red;">
+    {% elif category == 'warning' %}
+        <div style="color: orange;">
+    {% else %}
+        <div style="color: black;">
+    {% endif %}
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.username.label }}<br>
+        {{ form.username(size=30) }}
+        {% for error in form.username.errors %}
+            <span style="color:red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <br>
+
+    <div>
+        {{ form.password.label }}<br>
+        {{ form.password(size=30) }}
+        {% for error in form.password.errors %}
+            <span style="color:red;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <br>
+
+    <input type="submit" value="Sign Up">
+</form>
+
+<p>Already have an account? <a href="{{ url_for('logincls') }}">Login here</a></p>
+
+{% endblock %}
